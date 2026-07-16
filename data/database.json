@@ -1,3 +1,18 @@
 {
-    "users": []
+    "users": [
+        {
+            "id": 1,
+            "name": "Maurine",
+            "email": "maurine@gmail.com",
+            "projects": [
+                {
+                    "id": 1,
+                    "title": "Python CLI Tool",
+                    "description": "Summative Lab",
+                    "due_date": "2026-07-20",
+                    "tasks": []
+                }
+            ]
+        }
+    ]
 }

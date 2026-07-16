@@ -38,4 +38,4 @@ class Person:
 
     def __str__(self):
         """Return a readable string representation."""
-        return f"{self.name} ({self.email})"`
+        return f"{self.name} ({self.email})"
