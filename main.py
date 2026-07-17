@@ -64,6 +64,34 @@ def add_project(args):
     print("User not found.")
 
 
+def list_projects(args):
+    """
+    Display all projects for a specific user.
+    """
+    data = load_data()
+
+    for user in data["users"]:
+        if user["id"] == args.user_id:
+
+            if not user["projects"]:
+                print("No projects found.")
+                return
+
+            print(f"\nProjects for {user['name']}")
+            print("-" * 50)
+
+            for project in user["projects"]:
+                print(
+                    f"ID: {project['id']} | "
+                    f"Title: {project['title']} | "
+                    f"Due Date: {project['due_date']}"
+                )
+
+            return
+
+    print("User not found.")
+
+
 def main():
     parser = argparse.ArgumentParser(
         description="Project Management CLI Tool"
@@ -137,6 +165,23 @@ def main():
     )
 
     add_project_parser.set_defaults(func=add_project)
+
+    # -----------------------
+    # list-projects
+    # -----------------------
+    list_projects_parser = subparsers.add_parser(
+        "list-projects",
+        help="Display all projects for a user"
+    )
+
+    list_projects_parser.add_argument(
+        "--user-id",
+        type=int,
+        required=True,
+        help="ID of the user"
+    )
+
+    list_projects_parser.set_defaults(func=list_projects)
 
     args = parser.parse_args()
 
