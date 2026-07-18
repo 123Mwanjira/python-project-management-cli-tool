@@ -34,7 +34,19 @@ This project was developed to:
 - Write unit tests using pytest
 - Practice Git and GitHub workflows
 
----
+
+Git and GitHub Workflow
+
+The project follows a structured Git and GitHub workflow to maintain an organized development history:
+
+Development is carried out using feature branches rather than making all changes directly on the main branch.
+Changes are divided into logical features and committed regularly using meaningful commit messages.
+Feature branches are pushed to GitHub for collaboration and review.
+Pull Requests (PRs) are created to propose changes from feature branches into the main branch.
+Pull Requests provide an opportunity to review and discuss changes before they are merged.
+After approval and review, completed features are merged into the main branch.
+Feature branches can be deleted after successful merging to maintain a clean repository.
+The project maintains a clean and organized Git history that documents the development process.
 
 # Features
 
