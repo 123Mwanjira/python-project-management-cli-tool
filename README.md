@@ -423,6 +423,8 @@ Run all tests.
 pytest
 
 ![pytest Result](image-7.png)
+<img width="1223" height="292" alt="image" src="https://github.com/user-attachments/assets/f382107b-ce0d-4ebd-830b-316835beab7f" />
+
 
 Successful output:
 
