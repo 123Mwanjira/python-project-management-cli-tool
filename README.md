@@ -421,7 +421,8 @@ Run all tests.
 
 ```bash
 pytest
-![pytest Results](image-6.png)
+
+![pytest Result](image-7.png)
 
 Successful output:
 
