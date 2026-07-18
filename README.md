@@ -439,7 +439,7 @@ pytest
 Successful output:
 
 ```text
-collected 7 items
+collected 10 items
 
 tests/test_project.py ..
 tests/test_task.py ...
