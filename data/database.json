@@ -10,7 +10,14 @@
                     "title": "Python CLI Tool",
                     "description": "Summative Lab",
                     "due_date": "2026-07-20",
-                    "tasks": []
+                    "tasks": [
+                        {
+                            "id": 1,
+                            "title": "Write README",
+                            "assigned_to": "Maurine",
+                            "status": "Completed"
+                        }
+                    ]
                 }
             ]
         }

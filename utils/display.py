@@ -28,3 +28,27 @@ def display_users(users):
         )
 
     console.print(table)
+
+
+def display_tasks(tasks):
+    """
+    Display tasks in a Rich table.
+    """
+    table = Table(title="Tasks")
+
+    table.add_column("ID", style="cyan", justify="center")
+    table.add_column("Title", style="green")
+    table.add_column("Assigned To", style="yellow")
+    table.add_column("Status", style="magenta")
+
+    for task in tasks:
+        table.add_row(
+            str(task["id"]),
+            task["title"],
+            task["assigned_to"],
+            task["status"]
+        )
+
+    console.print(table)
+
+

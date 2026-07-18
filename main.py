@@ -2,8 +2,9 @@ import argparse
 
 from models.user import User
 from models.project import Project
+from models.task import Task
 from utils.file_handler import load_data, save_data
-from utils.display import display_users
+from utils.display import display_users, display_tasks
 
 
 def add_user(args):
@@ -92,7 +93,89 @@ def list_projects(args):
     print("User not found.")
 
 
+def add_task(args):
+    """
+    Add a task to a project.
+    """
+    data = load_data()
+
+    for user in data["users"]:
+        if user["id"] == args.user_id:
+
+            for project in user["projects"]:
+                if project["id"] == args.project_id:
+
+                    task = Task(
+                        args.title,
+                        args.assigned_to
+                    )
+
+                    project["tasks"].append(task.to_dict())
+
+                    save_data(data)
+
+                    print(f"Task '{task.title}' added successfully!")
+                    return
+
+            print("Project not found.")
+            return
+
+
+def list_tasks(args):
+    """
+    Display all tasks for a project.
+    """
+    data = load_data()
+
+    for user in data["users"]:
+        if user["id"] == args.user_id:
+
+            for project in user["projects"]:
+                if project["id"] == args.project_id:
+
+                    if not project["tasks"]:
+                        print("No tasks found.")
+                        return
+
+                    display_tasks(project["tasks"])
+                    return
+
+            print("Project not found.")
+            return
+    
+def complete_task(args):
+    """
+    Mark a task as completed.
+    """
+    data = load_data()
+
+    for user in data["users"]:
+        if user["id"] == args.user_id:
+
+            for project in user["projects"]:
+                if project["id"] == args.project_id:
+
+                    for task in project["tasks"]:
+                        if task["id"] == args.task_id:
+                            task["status"] = "Completed"
+
+                            save_data(data)
+
+                            print("Task marked as completed!")
+                            return
+
+                    print("Task not found.")
+                    return
+
+            print("Project not found.")
+            return
+
+    print("User not found.")
+
 def main():
+    """
+    Main entry point for the CLI application.
+    """
     parser = argparse.ArgumentParser(
         description="Project Management CLI Tool"
     )
@@ -183,6 +266,98 @@ def main():
 
     list_projects_parser.set_defaults(func=list_projects)
 
+    # -----------------------
+    # add-task
+    # -----------------------
+    add_task_parser = subparsers.add_parser(
+        "add-task",
+        help="Add a task to a project"
+    )
+
+    add_task_parser.add_argument(
+        "--user-id",
+        type=int,
+        required=True,
+        help="User ID"
+    )
+
+    add_task_parser.add_argument(
+        "--project-id",
+        type=int,
+        required=True,
+        help="Project ID"
+    )
+
+    add_task_parser.add_argument(
+        "--title",
+        required=True,
+        help="Task title"
+    )
+
+    add_task_parser.add_argument(
+        "--assigned-to",
+        default="",
+        help="Person assigned to the task"
+    )
+
+    add_task_parser.set_defaults(func=add_task)
+
+     # -----------------------
+     # -----------------------
+    # list-tasks
+    # -----------------------
+    list_tasks_parser = subparsers.add_parser(
+        "list-tasks",
+        help="Display all tasks in a project"
+    )
+
+    list_tasks_parser.add_argument(
+        "--user-id",
+        type=int,
+        required=True,
+        help="User ID"
+    )
+
+    list_tasks_parser.add_argument(
+        "--project-id",
+        type=int,
+        required=True,
+        help="Project ID"
+    )
+
+    list_tasks_parser.set_defaults(func=list_tasks)
+
+        # -----------------------
+    # complete-task
+    # -----------------------
+    complete_task_parser = subparsers.add_parser(
+        "complete-task",
+        help="Mark a task as completed"
+    )
+
+    complete_task_parser.add_argument(
+        "--user-id",
+        type=int,
+        required=True,
+        help="User ID"
+    )
+
+    complete_task_parser.add_argument(
+        "--project-id",
+        type=int,
+        required=True,
+        help="Project ID"
+    )
+
+    complete_task_parser.add_argument(
+        "--task-id",
+        type=int,
+        required=True,
+        help="Task ID"
+    )
+
+    complete_task_parser.set_defaults(func=complete_task)
+
     args = parser.parse_args()
 
     if hasattr(args, "func"):
@@ -193,3 +368,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
